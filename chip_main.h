@@ -44,8 +44,9 @@
 #define SPI_MAX_RETRIES     3  // Max amount of TX retries.
 #define SPI_DEFAULT_OPTS SPI_MAX_TX_TIMEOUT, SPI_MAX_RETRY_DELAY
 
-// SPI handle initialized through the STM32 generated code.
+// SPI and UART handle initialized through the STM32 generated code.
 extern SPI_HandleTypeDef hspi2;
+extern UART_HandleTypeDef huart2;
 
 // General SX1276 data.
 typedef struct {
@@ -77,6 +78,15 @@ typedef enum {
   * @return SPI TX status for any failing init command, otherwise returns SPI_OK once driver exits.
   */
 SPI_Status sx1276_entry();
+
+// Simple logging macro to print formatted messages over UART.
+// Making a function is slightly more annoying.
+#define sx1276_log(huart, fmt, ...)                          \
+    do {                                                     \
+        uint8_t buf [1024] = {0};                            \
+        sprintf(buf, fmt, __VA_ARGS__);                      \
+        HAL_UART_Transmit(huart, buf, strlen(buf) + 1, 100); \
+    } while (0)
 
 /**
   * @brief  Transmit address byte and receieve data over SPI to the SX1276.

@@ -19,3 +19,7 @@ Feel free to submit PRs to the driver. Do not submit PRs to the protocol since i
 
 The [TODO.md](TODO.md) file on this repository contains tasks/features that require work/implementation.
 - If the project gets large enough I might migrate over to [tatr](https://github.com/tsoding/tatr).
+
+# References
+- STM32411RE Board Pinout: https://www.oreilly.com/library/view/arm-based-microcontroller-projects/9780081029701/B978008102969509995X.xhtml
+- SX1276 Pinout: https://p-inout.com/sx1276-pinout

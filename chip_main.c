@@ -25,7 +25,8 @@ SPI_Status sx1276_entry()
 
     // Check version ID (0x12 is default)
     if (version == 0x00 || version == 0xFF) {
-        printf("Bad version ID: %#02x\n", version);
+        sx1276_log(&huart2, "Bad version ID: %#02x\n", version);
+        HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
         return SPI_BAD_ID;
     } else {
         // Green LED on.
@@ -37,7 +38,7 @@ SPI_Status sx1276_entry()
     uint8_t op_mode = 0;
     ok = sx1276_read(&hspi2, REG_OPMODE, &op_mode, SPI_DEFAULT_OPTS);
     if (ok != SPI_OK) return ok;
-    printf("Got op mode: %#08x\n", op_mode);
+    sx1276_log(&huart2, "Got op mode: %#08x\n", op_mode);
 
     // Go into LoRa mode by first entering SLEEP mode then setting the 7th bit (MSB) of the RegOpMode register (0x01). See Section 4.4 of the datasheet.
     uint8_t sleep_data   = SET_OPMODE(op_mode, OPMODE_SLEEP); // Last 3 bits are 000 to go into SLEEP mode.
@@ -59,7 +60,7 @@ SPI_Status sx1276_entry()
     // Set op mode to standby again, but now with LoRa on. Save the mode too.
     ok = sx1276_write(&hspi2, stdby_tx, SPI_DEFAULT_OPTS);
     if (ok != SPI_OK) return ok; 
-    printf("In LoRa mode, standing by: op mode: %#08x\n", standby_data);
+    sx1276_log(&huart2, "In LoRa mode, standing by: op mode: %#08x\n", standby_data);
     ctx.mode = standby_data;
     
     // Configure TX FIFO pointer to point to base (0).
